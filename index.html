@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>zanimo - وسائل التواصل ومعلومات التطبيق</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400..800&family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        :root {
+            --primary-color: #333333;
+            --accent-color: #E6C51A;
+            --background: #121212;
+            --card-bg: #1E1E1E;
+            --text-primary: #F8F8F8;
+            --text-secondary: #AAAAAA;
+            --border-radius: 0.625rem;
+            --transition: all 0.3s ease;
+            --base-font-size: 14px;
+            --header-height: 3.25rem;
+            --sidebar-width: 280px;
+        }
+
+        html {
+            font-size: 100%;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Tajawal', sans-serif;
+            line-height: 1.5;
+            direction: rtl;
+            font-size: var(--base-font-size);
+            font-style: normal !important;
+        }
+        
+        /* Fix for italic text */
+        body * {
+            font-style: normal !important;
+        }
+        
+        .star-icon, .fa-film, .fa-clock, .fa-calendar {
+            position: relative;
+            top: -2px;
+            right: 0px;
+        }  
+        
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .content {
+            flex: 1;
+            padding: 1.5rem 0.75rem 0.75rem;
+            overflow-y: auto;
+            overflow-x: hidden;
+            max-width: 75rem;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .header {
+            padding: 0.75rem 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .title-container {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .title {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            font-weight: 800;
+            margin: 0 0 0.5rem 0;
+            background: linear-gradient(90deg, var(--accent-color), var(--text-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+            font-style: normal !important;
+        }
+
+        .subtitle {
+            font-size: clamp(0.875rem, 3vw, 1rem);
+            font-weight: 400;
+            margin: 0.25rem 0 0;
+            color: var(--text-secondary);
+            font-style: normal !important;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo-large {
+    width: 400px;   /* بدل 200px */
+    height: 160px;  /* بدل 80px */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto;
+            background-color: transparent;
+        }
+
+        .logo-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 0.3125rem 0.9375rem rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-0.375rem);
+            box-shadow: 0 0.75rem 1.5625rem rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .card-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .card-icon.telegram {
+            background-color: rgba(0, 136, 204, 0.1);
+            color: #0088cc;
+        }
+
+        .card-icon.instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: white;
+        }
+
+        .card-icon.facebook {
+    background-color: rgba(59, 89, 152, 0.1);
+    color: #3b5998;
+}
+
+        .card-icon.tiktok::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, #69C9D0, #EE1D52, #000000, #69C9D0);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .card-icon.youtube {
+            background-color: rgba(255, 0, 0, 0.1);
+            color: #FF0000;
+        }
+
+        .card-icon.website {
+            background-color: rgba(255, 69, 0, 0.1);
+            color: #ff4500;
+        }
+
+        .card-icon.info {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: #3498db;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+            font-style: normal !important;
+        }
+
+        .card-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-style: normal !important;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .card-btn {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border-radius: var(--border-radius);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            text-align: center;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        .card-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .card-btn.primary {
+            background-color: var(--accent-color);
+            color: black;
+        }
+
+        .card-btn.primary:hover {
+            background-color: #f8d84e;
+            box-shadow: 0 4px 12px rgba(230, 197, 26, 0.4);
+        }
+
+        .app-info {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 0.3125rem 0.9375rem rgba(0, 0, 0, 0.2);
+        }
+
+        .info-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-link {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-primary);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background-color: var(--accent-color);
+            color: black;
+            transform: translateY(-3px);
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 50%;
+            transform: translateX(50%);
+            background-color: rgba(18, 18, 18, 0.9);
+            color: white;
+            padding: 0.625rem 1.25rem;
+            border-radius: 1.5rem;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            box-shadow: 0 0.3125rem 0.9375rem rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            font-style: normal !important;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(50%) translateY(-0.5rem);
+        }
+
+        /* Modal styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.4);
+            transform: translateY(20px);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-thumbnail {
+            width: 100%;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .modal-thumbnail img {
+            width: 100%;
+            display: block;
+        }
+
+        .modal-description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-features {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-features h4 {
+            color: var(--accent-color);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .modal-features ul {
+            padding-right: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .modal-features li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive design */
+        @media (max-width: 320px) {
+            :root {
+                --base-font-size: 12px;
+            }
+            
+            .card-actions {
+                flex-direction: column;
+            }
+            
+            .logo-large {
+                width: 160px;
+                height: 64px;
+            }
+        }
+
+        @media (min-width: 481px) {
+            .cards-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 769px) {
+            .content {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+            
+            .cards-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .cards-container {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="content">
+            <div class="header">
+                <div class="title-container">
+                    <h1 class="title">zanimo</h1>
+                    <p class="subtitle">تطبيق الكرتون المفضل لدى الجميع</p>
+                </div>
+                
+                <div class="logo-container">
+                    <div class="logo-large">
+                        <!-- استبدل هذا الرابط بصورة اللوغو الطويلة الخاصة بك -->
+                        <img src="https://up6.cc/2025/08/175638656819313.png" alt="zanimo Logo">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon telegram">
+                            <i class="fa-brands fa-telegram"></i>
+                        </div>
+                        <div>
+                            <div class="card-title">قناة التليجرام</div>
+                            <div class="card-subtitle">انضم إلى مجتمعنا</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-description">
+                            انضم إلى قناتنا على التليجرام لتكون أول من يعلم بأحدث الحلقات والتحديثات الخاصة بتطبيق zanimo.
+                        </p>
+                        <div class="card-actions">
+                            <a href="https://t.me/zanimo1" class="card-btn primary">
+                                <i class="fa-brands fa-telegram"></i>
+                                انضم الآن
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <div>
+                            <div class="card-title">انستغرام</div>
+                            <div class="card-subtitle">تابعنا على انستغرام</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-description">
+                            تابع حسابنا على انستغرام لمشاهدة أحدث مقاطع الفيديو والصور خلف الكواليس من عالم zanimo.
+                        </p>
+                        <div class="card-actions">
+                            <a href="https://www.instagram.com/zanimo.app?igsh=ZHpyZzdxaDB0dWY2" class="card-btn">
+                                <i class="fa-brands fa-instagram"></i>
+                                تابعنا
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+    <div class="card-header">
+        <div class="card-icon facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+        </div>
+        <div>
+            <div class="card-title">فيسبوك</div>
+            <div class="card-subtitle">تابعنا على فيسبook</div>
+        </div>
+    </div>
+    <div class="card-body">
+        <p class="card-description">
+            انضم إلى صفحتنا على فيسبوك لمتابعة أحدث الأخبار والمستجدات الخاصة بتطبيق zanimo.
+        </p>
+        <div class="card-actions">
+            <a href="https://www.facebook.com/groups/763464083095391/?ref=share&mibextid=NSMWBT" class="card-btn">
+                <i class="fa-brands fa-facebook-f"></i>
+                تابعنا
+            </a>
+        </div>
+    </div>
+</div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon youtube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <div>
+                            <div class="card-title">يوتيوب</div>
+                            <div class="card-subtitle">قناة يوتيوب الرسمية</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-description">
+                            اشترك في قناتنا على يوتيوب لمشاهدة الحلقات الكاملة ومقاطع Behind the Scenes والإعلانات التشويقية.
+                        </p>
+                        <div class="card-actions">
+                            <a href="https://youtube.com/@zanimo-1?si=1e_s7KD9s4fXuKSg" class="card-btn">
+                                <i class="fa-brands fa-youtube"></i>
+                                اشترك
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon website">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <div>
+                            <div class="card-title">الموقع الرسمي</div>
+                            <div class="card-subtitle">زوروا موقعنا على الإنترنت</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-description">
+                            قم بزيارة موقعنا الرسمي للتعرف أكثر على تطبيق zanimo، ومشاهدة المعاينات، وقراءة المدونات حول عالم الكرتون.
+                        </p>
+                        <div class="card-actions">
+                            <a href="https://zanimo1.github.io/Zanimo3/" class="card-btn">
+                                <i class="fa-solid fa-globe"></i>
+                                زيارة الموقع
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon info">
+                            <i class="fa-solid fa-circle-info"></i>
+                        </div>
+                        <div>
+                            <div class="card-title">عن التطبيق</div>
+                            <div class="card-subtitle">معلومات عن zanimo</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-description">
+                            تعرف على المزيد حول تطبيق zanimo، ميزاته، كيفية الاستخدام، والسياسات المتبعة لحماية خصوصية الأطفال.
+                        </p>
+                        <div class="card-actions">
+                            <a href="javascript:void(0)" onclick="showAppModal()" class="card-btn">
+                                <i class="fa-solid fa-info-circle"></i>
+                                المزيد من المعلومات
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="app-info">
+                <div class="info-title">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    معلومات عن تطبيق zanimo
+                </div>
+                <ul class="info-list">
+                    <li class="info-item">
+                        <span class="info-label">الإصدار الحالي:</span>
+                        <span class="info-value">1.0.1</span>
+                    </li>
+                    <li class="info-item">
+                        <span class="info-label">تاريخ الإصدار:</span>
+                        <span class="info-value">19 غشت 2025</span>
+                    </li>
+                    <li class="info-item">
+                        <span class="info-label">الحجم:</span>
+                        <span class="info-value">30 ميجابايت</span>
+                    </li>
+                    <li class="info-item">
+                        <span class="info-label">الفئة العمرية:</span>
+                        <span class="info-value">مناسبة لجميع الأعمار</span>
+                    </li>
+                    <li class="info-item">
+                        <span class="info-label">المطور:</span>
+                        <span class="info-value">NeburaX</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://t.me/zanimo1" class="social-link">
+                    <i class="fa-brands fa-telegram"></i>
+                </a>
+                <a href="https://www.instagram.com/zanimo.app?igsh=ZHpyZzdxaDB0dWY2" class="social-link">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com/groups/763464083095391/?ref=share&mibextid=NSMWBT" class="social-link">
+    <i class="fa-brands fa-facebook-f"></i>
+</a>
+                <a href="https://youtube.com/@zanimo-1?si=1e_s7KD9s4fXuKSg" class="social-link">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+            </div>
+            
+            <div class="footer">
+                <p>zanimo © 2025 جميع الحقوق محفوظة</p>
+                <p>التطبيق مصمم خصيصاً لمحبي وعشاق الكرتون</p>
+            </div>
+        </div>
+        
+        <!-- Modal -->
+        <div class="modal-overlay" id="appModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">عن تطبيق zanimo</h3>
+                    <button class="modal-close" onclick="hideAppModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-thumbnail">
+                        <!-- استبدل هذا الرابط بصورة مصغرة للتطبيق -->
+                        <img src="https://up6.cc/2025/08/175638661249942.jpg" alt="zanimo App Thumbnail">
+                    </div>
+                    <p class="modal-description">
+                        تطبيق zanimo هو منصة متكاملة تقدم محتوى كرتونيًا تعليميًا وترفيهيًا مناسبًا لجميع الأعمار. 
+                        فريقنا يعمل بكل جهد وتفانٍ لتوفير أعمال كرتونية أسطورية يوميًا، مع التركيز على الجودة والمحتوى 
+                        الهادف الذي يجمع بين المتعة والفائدة.
+                    </p>
+                    
+                    <div class="modal-features">
+                        <h4>هدفنا</h4>
+                        <p class="modal-description">
+                            نطمح في zanimo إلى إنشاء أكبر مكتبة كرتونية عربية وعالمية، ندعم من خلالها الأعمال 
+                            العربية البسيطة والهادفة، ونقدم تجربة مشاهدة فريدة تجمع بين الأصالة والحداثة، 
+                            لنكون الوجهة الأولى لعشاق الكرتون في العالم العربي.
+                        </p>
+                    </div>
+                    
+                    <div class="modal-features">
+                        <h4>مميزات التطبيق</h4>
+                        <ul>
+                            <li>محتوى كرتوني متنوع ومناسب لجميع الأعمار</li>
+                            <li>أعمال كرتونية أسطورية يتم تحديثها يوميًا</li>
+                            <li>دعم خاص للأعمال الكرتونية العربية الهادفة</li>
+                            <li>واجهة بسيطة وسهلة الاستخدام للجميع</li>
+                            <li>تجربة مشاهدة خالية من الإعلانات المزعجة</li>
+                            <li>مكتبة ضخمة ومتجددة من أفضل الأعمال الكرتونية</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script>
+        // Show toast notification
+        function showToast(message, icon = 'fa-circle-info') {
+            const toastEl = document.getElementById('toast');
+            toastEl.innerHTML = `<i class="fa-solid ${icon}"></i> ${message}`;
+            toastEl.classList.add('show');
+            
+            setTimeout(() => {
+                toastEl.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Show app modal
+        function showAppModal() {
+            const modal = document.getElementById('appModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Hide app modal
+        function hideAppModal() {
+            const modal = document.getElementById('appModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('appModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideAppModal();
+            }
+        });
+        
+        // Show app info
+        function showAppInfo() {
+            showToast('معلومات التطبيق معروضة بالفعل في الأسفل', 'fa-circle-info');
+            
+            // Scroll to app info section
+            document.querySelector('.app-info').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+        
+        // Handle external links
+        document.querySelectorAll('a[href^="http"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const url = e.currentTarget.href;
+                showToast('جاري التوجيه إلى الرابط الخارجي', 'fa-external-link');
+                
+                setTimeout(() => {
+                    window.open(url, '_blank');
+                }, 1000);
+            });
+        });
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            showToast('مرحباً بكم في صفحة zanimo الرسمية', 'fa-heart');
+        });
+    </script>
+</body>
+</html>
